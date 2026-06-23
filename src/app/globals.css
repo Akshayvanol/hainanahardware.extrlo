@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-serif: 'Noto Serif Display', Georgia, serif;
+    --font-inter: 'Inter', system-ui, sans-serif;
+  }
+
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-black text-white font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold text-black;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-black;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold/50 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold;
+  }
+}
+
+@layer components {
+  .container-main {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-24 lg:py-32;
+  }
+
+  .heading-1 {
+    @apply font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium tracking-wide;
+  }
+
+  .heading-2 {
+    @apply font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-wide;
+  }
+
+  .heading-3 {
+    @apply font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-wide;
+  }
+
+  .body-lg {
+    @apply text-lg sm:text-xl leading-relaxed;
+  }
+
+  .body-md {
+    @apply text-base sm:text-lg leading-relaxed;
+  }
+
+  .body-sm {
+    @apply text-sm sm:text-base leading-relaxed;
+  }
+
+  .gold-text {
+    @apply text-gold;
+  }
+
+  .gold-gradient-text {
+    @apply bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-gold text-black font-medium tracking-wide transition-all duration-300 hover:bg-gold-light hover:shadow-[0_0_30px_rgba(201,162,39,0.4)] focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-black;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 border border-gold text-gold font-medium tracking-wide transition-all duration-300 hover:bg-gold/10 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-black;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-gold font-medium tracking-wide transition-colors hover:text-gold-light;
+  }
+
+  .card {
+    @apply relative overflow-hidden bg-charcoal border border-border transition-all duration-300 hover:border-gold/50;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-charcoal border border-border text-white placeholder-gray focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all;
+  }
+
+  .label-field {
+    @apply block text-sm font-medium text-gray mb-1.5;
+  }
+
+  .section-divider {
+    @apply relative w-full h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent my-12;
+  }
+
+  .wireframe-divider {
+    @apply relative flex items-center justify-center my-16;
+  }
+
+  .wireframe-divider::before,
+  .wireframe-divider::after {
+    @apply content-[''] w-full h-px bg-gold/20;
+  }
+
+  .wireframe-divider svg {
+    @apply mx-4 h-8;
+  }
+
+  .admin-layout {
+    @apply min-h-screen bg-admin-bg;
+  }
+
+  .admin-sidebar {
+    @apply fixed inset-y-0 left-0 z-40 w-64 bg-admin-card border-r border-admin-border transform transition-transform duration-300 lg:translate-x-0;
+  }
+
+  .admin-main {
+    @apply lg:pl-64 flex-1 min-h-screen;
+  }
+
+  .admin-card {
+    @apply bg-admin-card border border-admin-border rounded-xl p-6 shadow-sm;
+  }
+
+  .admin-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-admin-gold text-black font-medium rounded-lg transition-all hover:bg-gold-light focus:outline-none focus:ring-2 focus:ring-admin-gold focus:ring-offset-2;
+  }
+
+  .admin-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-admin-border text-admin-text font-medium rounded-lg transition-all hover:bg-admin-border focus:outline-none focus:ring-2 focus:ring-admin-gold focus:ring-offset-2;
+  }
+
+  .admin-input {
+    @apply w-full px-4 py-2.5 bg-white border border-admin-border text-admin-text placeholder-admin-text-muted rounded-lg focus:outline-none focus:border-admin-gold focus:ring-1 focus:ring-admin-gold transition-all;
+  }
+
+  .admin-label {
+    @apply block text-sm font-medium text-admin-text mb-1.5;
+  }
+
+  .admin-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .admin-badge-new {
+    @apply admin-badge bg-blue-100 text-blue-800;
+  }
+
+  .admin-badge-contacted {
+    @apply admin-badge bg-yellow-100 text-yellow-800;
+  }
+
+  .admin-badge-closed {
+    @apply admin-badge bg-green-100 text-green-800;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  .animate-delay-700 { animation-delay: 700ms; }
+  .animate-delay-1000 { animation-delay: 1000ms; }
+}

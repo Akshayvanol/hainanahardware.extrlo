@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  heroImage   String?
+  order       Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([slug])
+  @@index([order])
+}
+
+model Product {
+  id              String                 @id @default(cuid())
+  name            String
+  slug            String                 @unique
+  categoryId      String
+  category        Category               @relation(fields: [categoryId], references: [id])
+  shortDesc       String?
+  descriptionPoints ProductDescriptionPoint[]
+  images          ProductImage[]
+  specColumns     ProductSpecColumn[]
+  specRows        ProductSpecRow[]
+  quoteRequests   QuoteRequest[]
+  isPublished     Boolean                @default(true)
+  order           Int                    @default(0)
+  metaTitle       String?
+  metaDescription String?
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+
+  @@index([slug])
+  @@index([categoryId])
+  @@index([isPublished])
+  @@index([order])
+}
+
+model ProductDescriptionPoint {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  text      String
+  order     Int      @default(0)
+
+  @@index([productId])
+  @@index([order])
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  altText   String?
+  order     Int      @default(0)
+
+  @@index([productId])
+  @@index([order])
+}
+
+model ProductSpecColumn {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  label     String
+  type      String   @default("text")
+  order     Int      @default(0)
+
+  @@index([productId])
+  @@index([order])
+}
+
+model ProductSpecRow {
+  id        String           @id @default(cuid())
+  productId String
+  product   Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  order     Int              @default(0)
+  imageUrl  String?
+  cells     ProductSpecCell[]
+
+  @@index([productId])
+  @@index([order])
+}
+
+model ProductSpecCell {
+  id        String          @id @default(cuid())
+  rowId     String
+  row       ProductSpecRow  @relation(fields: [rowId], references: [id], onDelete: Cascade)
+  columnId  String
+  value     String
+
+  @@index([rowId])
+  @@index([columnId])
+  @@unique([rowId, columnId])
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
+
+model QuoteRequest {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  message   String?
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([productId])
+}
+
+model SiteSettings {
+  id                  String   @id @default(cuid())
+  catalogueFileUrl    String?
+  contactEmail        String?
+  contactPhone        String?
+  contactAddress      String?
+  facebookUrl         String?
+  instagramUrl        String?
+  linkedinUrl         String?
+  youtubeUrl          String?
+  journeyBgImage      String?
+  siteFont            String   @default("Noto Serif Display")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
